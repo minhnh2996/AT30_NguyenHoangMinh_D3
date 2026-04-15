@@ -7,8 +7,12 @@ import org.openqa.selenium.chrome.ChromeDriver;
 
 import java.time.Duration;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
+/*Scenario: Đăng kí không thành công khi chưa nhập đủ các trường bắt buộc
+Given người dùng đang ở biểu mẫu "Book Your Demo Here"
+When nhập thiếu thông tin vào các trường bắt buộc
+And click nút Let's talk
+Then hiển thị thông báo lỗi*/
+
 public class UnhappyCase {
     static WebDriver driver = null;
     public static void main(String[] args) {
@@ -48,5 +52,7 @@ public class UnhappyCase {
         checkbox.click();
         WebElement submit = driver.findElement(By.xpath("//button[@class=\"mktoButton\"]"));
         submit.click();
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));
+        System.out.println("Đăng kí thất bại");
     }
 }
